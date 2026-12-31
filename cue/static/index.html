@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cue</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <h1>Cue</h1>
+          <p>Speak or type. Cue watches the screen and acts.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="voiceToggle" class="chip-button" type="button">Voice replies on</button>
+        <button id="stopButton" class="danger-button" type="button" hidden>Stop</button>
+        <button id="settingsButton" class="chip-button" type="button">Settings</button>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <aside class="rail left-rail">
+        <section class="rail-card provider-card" id="providerCard">
+          <div class="rail-label">Provider</div>
+          <div class="rail-value" id="providerName">Demo sandbox</div>
+          <div class="rail-sub" id="providerDetail">Practice desktop</div>
+        </section>
+        <section class="rail-card">
+          <div class="rail-label">Mode</div>
+          <div class="mode-toggle" role="tablist">
+            <button id="actMode" class="mode-button active" type="button">Act</button>
+            <button id="showMode" class="mode-button" type="button">Show me</button>
+          </div>
+          <p class="rail-copy">Act carries out the task. Show me points and explains without clicking.</p>
+        </section>
+        <section class="rail-card">
+          <div class="rail-label">Safety</div>
+          <div class="safety-summary" id="safetySummary">Risky steps only</div>
+          <p class="rail-copy">Change this in Settings.</p>
+        </section>
+        <section class="rail-card quick-tasks">
+          <div class="rail-label">Quick tasks</div>
+          <button class="quick-button" data-task="Write a note with my grocery list">Grocery note</button>
+          <button class="quick-button" data-task="Calculate 48 × 7 in the calculator">48 × 7 in Calculator</button>
+          <button class="quick-button" data-task="Show me where to change the theme">Where is the theme setting?</button>
+          <button class="quick-button" data-task="Delete the Weekend ideas note">Delete Weekend note</button>
+        </section>
+        <section class="rail-card history-card">
+          <div class="rail-label">Recent tasks</div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage-frame" id="stageFrame">
+          <div class="stage-status" id="stageStatus">Ready</div>
+          <div class="stage-screen" id="stageScreen"></div>
+          <div class="stage-pointer" id="stagePointer" hidden></div>
+          <div class="stage-caption" id="stageCaption" hidden></div>
+          <div class="stage-steps" id="stageSteps"></div>
+        </div>
+      </section>
+
+      <aside class="rail right-rail">
+        <section class="rail-card">
+          <div class="rail-label">Task</div>
+          <textarea id="taskInput" rows="3" placeholder="Write a note with my grocery list"></textarea>
+          <div class="task-actions">
+            <button id="micButton" class="mic-button" type="button">Mic</button>
+            <button id="runButton" class="primary-button" type="button">Run</button>
+          </div>
+          <div class="voice-hint" id="voiceHint">Click Mic, then speak. Click again or press Esc to stop.</div>
+        </section>
+        <section class="rail-card transcript-card">
+          <div class="rail-label">Transcript</div>
+          <div id="transcript" class="transcript"></div>
+        </section>
+        <section class="rail-card approval-card" id="approvalCard" hidden>
+          <div class="rail-label">Approval needed</div>
+          <div id="approvalReason" class="approval-reason"></div>
+          <div id="approvalAction" class="approval-action"></div>
+          <div class="approval-buttons">
+            <button id="approveButton" class="primary-button" type="button">Approve step</button>
+            <button id="denyButton" class="secondary-button" type="button">Deny</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" id="settingsForm">
+      <div class="settings-head">
+        <h2>Settings</h2>
+        <button type="button" id="closeSettings" class="close-button">Close</button>
+      </div>
+      <div class="settings-body">
+        <label class="field">
+          <span>Provider</span>
+          <select id="providerSelect">
+            <option value="demo">Demo sandbox</option>
+            <option value="ollama">Ollama</option>
+            <option value="openai">Cloud model</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Server address</span>
+          <input id="baseUrl" type="text" placeholder="http://localhost:11434" />
+        </label>
+        <label class="field">
+          <span>Vision model name</span>
+          <input id="modelName" type="text" placeholder="qwen3-vl:8b" />
+        </label>
+        <label class="field">
+          <span>API key</span>
+          <input id="apiKey" type="password" placeholder="Leave blank to keep the saved key" />
+          <small>Stored locally in ~/.cue/config.json. Environment variables take priority.</small>
+        </label>
+        <label class="field">
+          <span>Safety</span>
+          <select id="safetySelect">
+            <option value="risky">Risky steps only</option>
+            <option value="every">Every step</option>
+            <option value="auto">Auto-run</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Custom instruction</span>
+          <textarea id="customInstruction" rows="3" placeholder="Prefer Chrome, not Safari."></textarea>
+        </label>
+        <div class="settings-status" id="settingsStatus"></div>
+      </div>
+      <div class="settings-actions">
+        <button type="button" id="testConnection" class="secondary-button">Test connection</button>
+        <button type="submit" class="primary-button">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
