@@ -1,0 +1,458 @@
+:root {
+  --bg: #f2efe6;
+  --paper: #fbfaf6;
+  --ink: #1c2420;
+  --muted: #5b655d;
+  --line: #d9d2c5;
+  --accent: #1d6b4f;
+  --accent-strong: #144d38;
+  --accent-soft: #d9efe4;
+  --warn: #c54f2a;
+  --warn-soft: #fde7dd;
+  --gold: #f2a33a;
+  --shadow: 0 22px 50px rgba(18, 28, 22, 0.12);
+  --radius: 22px;
+  --font-ui: "Cue UI", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Cue Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cue Mono", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(242, 163, 58, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(29, 107, 79, 0.15), transparent 32%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: rgba(251, 250, 246, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(217, 210, 197, 0.75);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, var(--accent), var(--accent-strong)),
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), transparent 48%);
+  box-shadow: 0 10px 24px rgba(29, 107, 79, 0.22);
+}
+
+.brand-copy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.brand-copy p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip-button,
+.secondary-button,
+.danger-button,
+.mode-button,
+.mic-button,
+.primary-button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.chip-button:hover,
+.secondary-button:hover,
+.danger-button:hover,
+.mode-button:hover,
+.mic-button:hover,
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(28, 36, 32, 0.08);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #f8f5ef;
+  border-color: transparent;
+}
+
+.danger-button {
+  background: var(--warn);
+  color: #fff;
+  border-color: transparent;
+}
+
+.mode-button.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+.mic-button.listening {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 340px;
+  gap: 20px;
+  padding: 20px;
+}
+
+.rail {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.rail-card {
+  background: rgba(251, 250, 246, 0.88);
+  border: 1px solid rgba(217, 210, 197, 0.85);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 12px 28px rgba(18, 28, 22, 0.06);
+}
+
+.rail-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.rail-value {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rail-sub,
+.rail-copy {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.history-list {
+  display: grid;
+  gap: 8px;
+}
+
+.history-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.stage-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-frame {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  aspect-ratio: 16 / 10;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #121a15;
+  box-shadow: var(--shadow);
+}
+
+.stage-screen {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.18s ease;
+}
+
+.stage-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.stage-pointer {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: rgba(242, 163, 58, 0.9);
+  box-shadow: 0 0 0 6px rgba(242, 163, 58, 0.25);
+  z-index: 4;
+  transition: left 0.18s ease, top 0.18s ease;
+}
+
+.stage-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(18, 26, 21, 0.78);
+  color: #f8f5ef;
+  font-size: 0.92rem;
+}
+
+.stage-steps {
+  position: absolute;
+  top: 58px;
+  right: 14px;
+  width: 220px;
+  max-height: calc(100% - 72px);
+  overflow: auto;
+  z-index: 3;
+  display: grid;
+  gap: 8px;
+}
+
+.step-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  box-shadow: 0 10px 18px rgba(18, 28, 22, 0.12);
+}
+
+.step-card.active {
+  outline: 2px solid var(--accent);
+}
+
+.step-card.done {
+  opacity: 0.82;
+}
+
+.step-card.error {
+  background: var(--warn-soft);
+}
+
+.step-card .title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.task-actions,
+.approval-buttons,
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+textarea,
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.transcript {
+  min-height: 120px;
+  max-height: 220px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.transcript .line {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.transcript .line.user { background: var(--accent-soft); }
+.transcript .line.agent { background: #fff; }
+.transcript .line.system { color: var(--muted); font-size: 0.84rem; }
+
+.approval-reason {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.approval-action {
+  color: var(--muted);
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.settings-dialog {
+  border: none;
+  border-radius: 24px;
+  padding: 0;
+  width: min(620px, calc(100vw - 32px));
+  box-shadow: var(--shadow);
+}
+
+.settings-dialog::backdrop {
+  background: rgba(18, 26, 21, 0.45);
+}
+
+.settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 22px 0;
+}
+
+.settings-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.close-button {
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.settings-body {
+  display: grid;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.field small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.settings-status {
+  min-height: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.settings-actions {
+  padding: 0 22px 22px;
+}
+
+@font-face {
+  font-family: "Cue UI";
+  src: url("./fonts/cue-ui.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cue Display";
+  src: url("./fonts/cue-display.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cue Mono";
+  src: url("./fonts/cue-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media (max-width: 1180px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-frame {
+    max-width: 100%;
+  }
+}
