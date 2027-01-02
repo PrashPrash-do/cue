@@ -5,3 +5,16 @@ __pycache__/
 .cue-data/
 .pytest_cache/
 .DS_Store
+
+# Never commit secrets or private documents
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+service-account*.json
+private/
