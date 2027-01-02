@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from cue.agent import AgentError, CueAgent
 from cue.config import Config, ConfigError, ConfigStore
-from cue.demo import initial_state, run_demo_task
+from cue.demo import run_demo_task
 from cue.parser import ActionFormatError, describe_action, normalize_action
 from cue.safety import assess, sensitive_text
 
